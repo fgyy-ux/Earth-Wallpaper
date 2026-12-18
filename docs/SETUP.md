@@ -51,7 +51,7 @@ The Godot 3 Tween node calls `ApplyEarthTransition` through `InterpolateMethod`,
 
 ## Mobile visuals
 
-Earth's SphereMesh has radius 1, height 2, 24 radial segments, and 12 rings. The Sun uses a 32-segment/16-ring sphere and three quads for its local glow, eclipse ring, and contact flare. There is one dynamic DirectionalLight, no shadow maps, and no atmospheric/cloud meshes. Both day and night textures render at 1024 × 512 for mobile. The night source JPEG remains unmodified on disk; its import size limit is 1024 pixels, with filtering and mipmaps. Per-pixel shading is explicitly enabled on mobile so the terminator does not degrade into coarse vertex lighting.
+Earth's SphereMesh has radius 1, height 2, 48 radial segments, and 24 rings, about four times the previous surface tessellation while remaining a small procedural mesh. The Sun stays at 32 segments/16 rings, with three quads for its local glow, eclipse ring, and contact flare. There is one dynamic DirectionalLight, no shadow maps, and no atmospheric/cloud meshes. Both day and night textures render at 1024 × 512 for mobile. The night source JPEG remains unmodified on disk; its import size limit is 1024 pixels, with filtering and mipmaps. Per-pixel shading is explicitly enabled on mobile so the terminator does not degrade into coarse vertex lighting.
 
 ## Sun reveal, orbit, and lighting
 
