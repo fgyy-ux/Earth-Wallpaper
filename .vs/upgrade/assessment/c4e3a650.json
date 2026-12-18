@@ -1,0 +1,28 @@
+{
+  "reportConfigHash": "c4e3a650",
+  "createdAtUtc": "2026-12-17T17:52:09.8988095Z",
+  "entries": [
+    {
+      "packageName": "Microsoft.NETFramework.ReferenceAssemblies",
+      "packageVersion": "1.0.3",
+      "insightsName": "Microsoft.NETFramework.ReferenceAssemblies",
+      "insightsCurrentVersion": "1.0.3",
+      "insightsNewVersion": "",
+      "insightsDescription": "NuGet package is incompatible",
+      "insightsIsCompatible": false,
+      "insightsProjects": [
+        "EarthWallpaper.csproj"
+      ]
+    },
+    {
+      "packageName": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+      "packageVersion": "1.0.3",
+      "insightsName": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+      "insightsCurrentVersion": "1.0.3",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scenarioId": "dotnet-version-upgrade",
+  "operationId": "76f0ac00-f56d-47f8-98fc-e535d8e2219a",
+  "description": "Upgrade .NET projects to newer .NET versions, including guidance on current release status, support lifecycle (LTS/STS), and recommended upgrade targets.",
+  "startTime": "2026-12-17T17:50:02.8656313Z",
+  "lastUpdateTime": "2026-12-18T08:07:50.8139098Z",
+  "properties": {
+    "UpgradeTargetFramework": "net10.0",
+    "startCommit": "24f2f896c0962ef16c8d24fe409041e25f572996"
+  },
+  "folderPath": ""
+}
