@@ -1,0 +1,129 @@
+{
+  "packageGovernance": {
+    "totalDistinctPackages": 2,
+    "totalVersionDriftInstances": 0,
+    "targetFramework": "net10.0",
+    "packages": [
+      {
+        "name": "Microsoft.NETFramework.ReferenceAssemblies",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.3",
+        "isCompatible": false,
+        "description": "NuGet package is incompatible",
+        "versions": [
+          {
+            "version": "1.0.3",
+            "projects": [
+              "EarthWallpaper"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.0.3",
+            "projects": [
+              "EarthWallpaper"
+            ],
+            "isRecommended": true
+          }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "EarthWallpaper",
+      "path": "EarthWallpaper.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net472"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [
+          {
+            "name": "Microsoft.NETFramework.ReferenceAssemblies",
+            "version": "1.0.3",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "NuGet package is incompatible",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+            "version": "1.0.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NETFramework.ReferenceAssemblies \u003E Microsoft.NETFramework.ReferenceAssemblies.net472"
+            ]
+          }
+        ],
+        "assemblies": [
+          {
+            "name": "GodotSharp",
+            "version": "",
+            "isTransitive": true,
+            "physicalPath": "$(GodotProjectDir).mono\\assemblies\\$(GodotApiConfiguration)\\GodotSharp.dll",
+            "compatibility": "valid"
+          },
+          {
+            "name": "GodotSharpEditor",
+            "version": "",
+            "isTransitive": true,
+            "physicalPath": "$(GodotProjectDir).mono\\assemblies\\$(GodotApiConfiguration)\\GodotSharpEditor.dll",
+            "compatibility": "valid"
+          },
+          {
+            "name": "System",
+            "version": "",
+            "isTransitive": true,
+            "compatibility": "valid"
+          },
+          {
+            "name": "System.Runtime",
+            "version": "",
+            "isTransitive": true,
+            "compatibility": "valid"
+          },
+          {
+            "name": "System.Xml",
+            "version": "",
+            "isTransitive": true,
+            "compatibility": "valid"
+          },
+          {
+            "name": "System.IO.Compression",
+            "version": "",
+            "isTransitive": true,
+            "compatibility": "valid"
+          },
+          {
+            "name": "mscorlib",
+            "version": "",
+            "isTransitive": true,
+            "compatibility": "valid"
+          }
+        ],
+        "projectReferences": [],
+        "frameworkReferences": []
+      }
+    }
+  ]
+}

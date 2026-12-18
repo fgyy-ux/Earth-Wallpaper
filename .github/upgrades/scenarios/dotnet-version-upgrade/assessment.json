@@ -1,0 +1,146 @@
+{
+  "assessmentRevision": "67860c5c-90c0-4e38-9783-97015214688e",
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net10.0",
+    "targetDisplayName": ".NETCoreApp,Version=v10.0"
+  },
+  "analysisStartTime": "2026-12-17T17:52:04.005003Z",
+  "analysisEndTime": "2026-12-17T17:52:08.6321118Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 1,
+      "issues": 2,
+      "incidents": 2,
+      "effort": 2
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 2,
+        "Optional": 0,
+        "Potential": 0,
+        "Information": 0
+      },
+      "category": {
+        "NuGet": 1,
+        "Project": 1
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "EarthWallpaper.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 2,
+      "properties": {
+        "appName": "EarthWallpaper",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net472"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 1,
+        "numberOfCodeFiles": 1,
+        "linesTotal": 432,
+        "linesOfCode": 432,
+        "totalApiScanned": 195,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "8cef8e4b-8462-450d-a0ec-e85953d5fc69",
+          "ruleId": "NuGet.0001",
+          "projectPath": "EarthWallpaper.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.NETFramework.ReferenceAssemblies, 1.0.3\n\nRecommendation:\n\nNo supported version found",
+              "protected": "Microsoft.NETFramework.ReferenceAssemblies, 1.0.3\n\nRecommendation:\n\nNo supported version found"
+            },
+            "kind": "File",
+            "path": "EarthWallpaper.csproj",
+            "snippet": "Microsoft.NETFramework.ReferenceAssemblies, 1.0.3\n\nRecommendation:\n\nNo supported version found",
+            "protectedSnippet": "Microsoft.NETFramework.ReferenceAssemblies, 1.0.3\n\nRecommendation:\n\nNo supported version found",
+            "label": "Microsoft.NETFramework.ReferenceAssemblies 1.0.3",
+            "properties": {
+              "PackageId": "Microsoft.NETFramework.ReferenceAssemblies",
+              "PackageVersion": "1.0.3",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8b724fec-4a7d-4514-bec1-e9f5dbb3f3a8",
+          "ruleId": "Project.0002",
+          "projectPath": "EarthWallpaper.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net472\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net472\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "EarthWallpaper.csproj",
+            "snippet": "Current target framework: net472\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net472\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net472",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "NuGet.0001": {
+      "id": "NuGet.0001",
+      "isFeature": false,
+      "description": "NuGet package is incompatible with selected target framework.\n\nPackage needs to be upgraded to a version supporting selected project target framework. If there no new package versions supporting new target framework, different package needs to be used and all code needs to be upgraded to new API.",
+      "label": "NuGet package is incompatible",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262529",
+          "isCustom": false
+        }
+      ]
+    },
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    }
+  }
+}
