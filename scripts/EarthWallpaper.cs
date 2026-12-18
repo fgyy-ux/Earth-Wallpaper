@@ -431,17 +431,15 @@ public class EarthWallpaper : Spatial
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
 		_eclipseMaterial.SetShaderParam("streamer_length", streamerLength);
 
-		// Persistent rays use discVisibility; the anamorphic contact streak is
-		// added only at the limb. Neither effect changes sunlight or city lights.
-		float exposed = Mathf.SmoothStep(earthRadius - sunRadius,
-			earthRadius + sunRadius * 0.25f, Mathf.Abs(lateralOffset));
-		float flare = Mathf.Exp(-contact * contact) * exposed * discVisibility * eclipse;
+		// Keep the Sun's own flares visible throughout its on-screen pass. The
+		// existing discVisibility already eases them at the viewport/camera edge.
+		_coronaMaterial.SetShaderParam("flare_activity", discVisibility);
 		_sunFlare.GlobalTransform = new Transform(
-			cameraBasis.Scaled(new Vector3(_camera.Size * 0.20f, _camera.Size * 0.055f, 1.0f)),
+			cameraBasis.Scaled(new Vector3(_camera.Size * 0.23f, _camera.Size * 0.064f, 1.0f)),
 			displayCenter);
 		float flareStrength = Mathf.Clamp(SunFlareStrength, 0.0f, 1.0f);
 		_flareMaterial.SetShaderParam("strength", discVisibility * flareStrength);
-		_flareMaterial.SetShaderParam("contact_strength", flare * flareStrength);
+		_flareMaterial.SetShaderParam("contact_strength", discVisibility * flareStrength);
 
 		// World-space sunlight also drives the emissive night texture. The
 		// shader transforms each fragment normal to world space, so this mask
