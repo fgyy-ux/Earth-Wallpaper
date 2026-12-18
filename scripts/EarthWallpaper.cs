@@ -15,6 +15,7 @@ public class EarthWallpaper : Spatial
 	[Export] public float RotationDegreesPerSecond = 12.0f;
 	[Export] public float SunRevealSeconds = 7.2f;
 	[Export] public float SunOrbitDegreesPerSecond = 8.0f;
+	[Export] public float SunDirectionSmoothingSeconds = 0.08f;
 	[Export] public float SunDistance = 1000.0f;
 	// A small, fixed display radius; never expand the disc to Earth's radius.
 	[Export] public float SunRadius = 0.12f;
@@ -54,6 +55,8 @@ public class EarthWallpaper : Spatial
 	private float _sunDiscVisibility;
 	private float _sunStartDiscVisibility;
 	private float _orbitBlend;
+	private float _visualSunAngle;
+	private bool _visualSunAngleInitialized;
 	private const float SunRingArrivalFraction = 0.22f;
 	private const float SunRingHoldFraction = 0.40f;
 	private int _touchIndex = -1;
@@ -135,7 +138,7 @@ public class EarthWallpaper : Spatial
 		}
 		else
 			_orbitBlend = 0.0f;
-		UpdateSunVisuals();
+		UpdateSunVisuals(delta);
 	}
 
 	// A tap can begin anywhere in the scene, including the empty background.
@@ -319,6 +322,10 @@ public class EarthWallpaper : Spatial
 			_sunAppearance = Mathf.Lerp(_sunStartAppearance, 0.0f, eased);
 			_sunDiscVisibility = Mathf.Lerp(_sunStartDiscVisibility, 0.0f, eased);
 		}
+		// Reveal/collapse angles already use smoothstep timing; keep the render
+		// direction on that curve. The short filter is for continuous orbiting.
+		_visualSunAngle = _sunAngle;
+		_visualSunAngleInitialized = true;
 		UpdateSunVisuals();
 	}
 
@@ -337,20 +344,36 @@ public class EarthWallpaper : Spatial
 	public void ApplySunAngle(float radians)
 	{
 		_sunAngle = radians;
+		_visualSunAngle = radians;
+		_visualSunAngleInitialized = true;
 		UpdateSunVisuals();
 	}
 
-	private void UpdateSunVisuals()
+	private void UpdateSunVisuals(float delta = 0.0f)
 	{
+		if (!_visualSunAngleInitialized)
+		{
+			_visualSunAngle = _sunAngle;
+			_visualSunAngleInitialized = true;
+		}
+		else if (delta > 0.0f)
+		{
+			float smoothingSeconds = Mathf.Max(0.0f, SunDirectionSmoothingSeconds);
+			float blend = smoothingSeconds <= 0.0001f
+				? 1.0f
+				: 1.0f - Mathf.Exp(-delta / smoothingSeconds);
+			_visualSunAngle += (NearestAngle(_visualSunAngle, _sunAngle) - _visualSunAngle) * blend;
+		}
+		float visualSunAngle = _visualSunAngle;
 		float earthRadius = Mathf.Max(0.01f, _earthRoot.Scale.x);
 		float sunRadius = Mathf.Clamp(SunRadius, 0.015f, _camera.Size * 0.02f);
 		float orbitRadius = Mathf.Max(100.0f, SunDistance);
 		float tilt = Mathf.Deg2Rad(15.0f);
 		Basis cameraBasis = _camera.GlobalTransform.basis.Orthonormalized();
 		Vector3 towardSun = cameraBasis.Xform(new Vector3(
-			Mathf.Sin(_sunAngle) * Mathf.Cos(tilt),
-			Mathf.Sin(_sunAngle) * Mathf.Sin(tilt),
-			-Mathf.Cos(_sunAngle))).Normalized();
+			Mathf.Sin(visualSunAngle) * Mathf.Cos(tilt),
+			Mathf.Sin(visualSunAngle) * Mathf.Sin(tilt),
+			-Mathf.Cos(visualSunAngle))).Normalized();
 		Vector3 earthCenter = _earthRoot.GlobalTransform.origin;
 		_sun.GlobalTransform = new Transform(Basis.Identity,
 			earthCenter + towardSun * orbitRadius);
@@ -359,7 +382,7 @@ public class EarthWallpaper : Spatial
 		// Compress only the lateral sky path; retain the physical orbit depth.
 		// This is a cinematic sky projection, not astronomical scene geometry.
 		float displayOrbit = earthRadius + _camera.Size * 0.65f;
-		float sine = Mathf.Sin(_sunAngle);
+		float sine = Mathf.Sin(visualSunAngle);
 		float displayPhase = Mathf.Abs(sine);
 		// Reach the limb early, ease through contact, and spend most of the
 		// visible passage crossing the sky rather than racing out of frame.
@@ -370,7 +393,7 @@ public class EarthWallpaper : Spatial
 		float lateralOffset = displayTravel * (sine < 0.0f ? -1.0f : 1.0f);
 		Vector3 displayDirection = new Vector3(Mathf.Cos(tilt), Mathf.Sin(tilt), 0.0f);
 		Vector3 displayCenter = earthCenter + cameraBasis.Xform(
-			displayDirection * lateralOffset + Vector3.Forward * (Mathf.Cos(_sunAngle) * orbitRadius));
+			displayDirection * lateralOffset + Vector3.Forward * (Mathf.Cos(visualSunAngle) * orbitRadius));
 		float haloRadius = sunRadius * 3.5f;
 		Vector3 inCamera = _camera.GlobalTransform.AffineInverse().Xform(displayCenter);
 		float halfWidth = _camera.Size * 0.5f;
@@ -390,31 +413,35 @@ public class EarthWallpaper : Spatial
 			cameraBasis.Scaled(Vector3.One * haloRadius), displayCenter);
 		_coronaMaterial.SetShaderParam("strength", discVisibility * Mathf.Clamp(SunHaloStrength, 0.0f, 1.0f));
 
-		// Keep the annular halo centered on Earth. It never travels as a giant
+		// Keep the eclipse corona centered on Earth. It never travels as a giant
 		// luminous disc. Depth testing hides its inner part behind the globe.
 		float nearLimb = 1.0f - Mathf.SmoothStep(earthRadius + sunRadius * 3.0f,
 			earthRadius + _camera.Size * 0.22f, Mathf.Abs(lateralOffset));
-		float eclipse = Mathf.SmoothStep(0.0f, 0.2f, Mathf.Cos(_sunAngle));
+		float eclipse = Mathf.SmoothStep(0.0f, 0.2f, Mathf.Cos(visualSunAngle));
 		float ringVisibility = Mathf.SmoothStep(0.0f, 0.16f, _sunAppearance) * nearLimb * eclipse;
 		float contact = (Mathf.Abs(lateralOffset) - earthRadius) / Mathf.Max(0.1f, sunRadius * 2.0f);
+		float streamerLength = Mathf.SmoothStep(0.0f, 1.0f,
+			Mathf.Clamp(Mathf.Abs(lateralOffset) / earthRadius, 0.0f, 1.0f));
 		_eclipseRing.GlobalTransform = new Transform(
 			cameraBasis.Scaled(Vector3.One * earthRadius * 1.13f),
 			earthCenter + cameraBasis.Xform(Vector3.Forward * orbitRadius));
 		_eclipseMaterial.SetShaderParam("strength", ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
 		_eclipseMaterial.SetShaderParam("bead_strength", Mathf.Exp(-contact * contact) * discVisibility);
-		_eclipseMaterial.SetShaderParam("bead_direction", new Vector2(
+		_eclipseMaterial.SetShaderParam("flare_direction", new Vector2(
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
+		_eclipseMaterial.SetShaderParam("streamer_length", streamerLength);
 
-		// A narrow anamorphic streak appears only as the disc clears the limb.
-		// The opaque planet still occludes the beam. Its alpha never feeds
-		// back into the DirectionalLight energy, exposure, or city-light mask.
+		// Persistent rays use discVisibility; the anamorphic contact streak is
+		// added only at the limb. Neither effect changes sunlight or city lights.
 		float exposed = Mathf.SmoothStep(earthRadius - sunRadius,
 			earthRadius + sunRadius * 0.25f, Mathf.Abs(lateralOffset));
 		float flare = Mathf.Exp(-contact * contact) * exposed * discVisibility * eclipse;
 		_sunFlare.GlobalTransform = new Transform(
-			cameraBasis.Scaled(new Vector3(_camera.Size * 0.23f, _camera.Size * 0.025f, 1.0f)),
+			cameraBasis.Scaled(new Vector3(_camera.Size * 0.20f, _camera.Size * 0.055f, 1.0f)),
 			displayCenter);
-		_flareMaterial.SetShaderParam("strength", flare * Mathf.Clamp(SunFlareStrength, 0.0f, 1.0f));
+		float flareStrength = Mathf.Clamp(SunFlareStrength, 0.0f, 1.0f);
+		_flareMaterial.SetShaderParam("strength", discVisibility * flareStrength);
+		_flareMaterial.SetShaderParam("contact_strength", flare * flareStrength);
 
 		// World-space sunlight also drives the emissive night texture. The
 		// shader transforms each fragment normal to world space, so this mask

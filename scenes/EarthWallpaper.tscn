@@ -20,8 +20,8 @@ shader_param/night_texture = ExtResource( 9 )
 
 [sub_resource type="SphereMesh" id=2]
 material = SubResource( 1 )
-radial_segments = 48
-rings = 24
+radial_segments = 64
+rings = 32
 
 [sub_resource type="SphereShape" id=3]
 
@@ -31,8 +31,8 @@ shader_param/visibility = 0.0
 
 [sub_resource type="SphereMesh" id=7]
 material = SubResource( 6 )
-radial_segments = 32
-rings = 16
+radial_segments = 48
+rings = 24
 
 [sub_resource type="ShaderMaterial" id=8]
 shader = ExtResource( 6 )
@@ -45,12 +45,14 @@ size = Vector2( 2, 2 )
 render_priority = 1
 shader = ExtResource( 8 )
 shader_param/strength = 0.0
+shader_param/contact_strength = 0.0
 
 [sub_resource type="ShaderMaterial" id=10]
 shader = ExtResource( 7 )
 shader_param/strength = 0.0
 shader_param/bead_strength = 0.0
-shader_param/bead_direction = Vector2( 1, 0 )
+shader_param/flare_direction = Vector2( 1, 0 )
+shader_param/streamer_length = 0.0
 
 [sub_resource type="Environment" id=5]
 background_mode = 4
