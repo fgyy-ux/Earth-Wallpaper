@@ -20,8 +20,6 @@ shader_param/night_texture = ExtResource( 9 )
 
 [sub_resource type="SphereMesh" id=2]
 material = SubResource( 1 )
-radial_segments = 64
-rings = 32
 
 [sub_resource type="SphereShape" id=3]
 
