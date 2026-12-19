@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://scripts/EarthWallpaper.cs" type="Script" id=1]
 [ext_resource path="res://assets/earth.png" type="Texture" id=2]
@@ -9,6 +9,8 @@
 [ext_resource path="res://shaders/eclipse_ring.shader" type="Shader" id=7]
 [ext_resource path="res://shaders/sun_flare.shader" type="Shader" id=8]
 [ext_resource path="res://assets/earth_night.jpg" type="Texture" id=9]
+[ext_resource path="res://shaders/eclipse_corona.shader" type="Shader" id=10]
+[ext_resource path="res://assets/eclipse_corona.svg" type="Texture" id=11]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 4 )
@@ -50,6 +52,7 @@ shader_param/strength = 0.0
 shader_param/contact_strength = 0.0
 
 [sub_resource type="ShaderMaterial" id=10]
+render_priority = 1
 shader = ExtResource( 7 )
 shader_param/strength = 0.0
 shader_param/bead_strength = 0.0
@@ -61,6 +64,13 @@ shader_param/shadow_floor = 0.12
 shader_param/radial_blur = 0.006
 shader_param/grain_strength = 0.035
 shader_param/grain_scale = 900.0
+
+[sub_resource type="ShaderMaterial" id=12]
+shader = ExtResource( 10 )
+shader_param/strength = 0.0
+shader_param/flare_direction = Vector2( 1, 0 )
+shader_param/streamer_length = 0.0
+shader_param/corona_texture = ExtResource( 11 )
 
 [sub_resource type="Environment" id=5]
 background_mode = 4
@@ -145,8 +155,16 @@ mesh = SubResource( 9 )
 [node name="SunTween" type="Tween" parent="."]
 
 [node name="EclipseRing" type="MeshInstance" parent="."]
+visible = false
 layers = 2
 material_override = SubResource( 10 )
+cast_shadow = 0
+mesh = SubResource( 9 )
+
+[node name="EclipseCorona" type="MeshInstance" parent="."]
+visible = false
+layers = 2
+material_override = SubResource( 12 )
 cast_shadow = 0
 mesh = SubResource( 9 )
 

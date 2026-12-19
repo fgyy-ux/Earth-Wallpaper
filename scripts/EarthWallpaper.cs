@@ -37,11 +37,13 @@ public class EarthWallpaper : Spatial
 	private MeshInstance _sunMesh;
 	private MeshInstance _sunCorona;
 	private MeshInstance _eclipseRing;
+	private MeshInstance _eclipseCorona;
 	private MeshInstance _sunFlare;
 	private DirectionalLight _sunLight;
 	private ShaderMaterial _coreMaterial;
 	private ShaderMaterial _coronaMaterial;
 	private ShaderMaterial _eclipseMaterial;
+	private ShaderMaterial _eclipseCoronaMaterial;
 	private ShaderMaterial _flareMaterial;
 	private ShaderMaterial _earthMaterial;
 	private Tween _sunTween;
@@ -97,6 +99,7 @@ public class EarthWallpaper : Spatial
 		_sunMesh = GetNode<MeshInstance>("Sun/Core");
 		_sunCorona = GetNode<MeshInstance>("Sun/Corona");
 		_eclipseRing = GetNode<MeshInstance>("EclipseRing");
+		_eclipseCorona = GetNode<MeshInstance>("EclipseCorona");
 		_sunFlare = GetNode<MeshInstance>("Sun/Flare");
 		_sunLight = GetNode<DirectionalLight>("Sun/SunLight");
 		_sunTween = GetNode<Tween>("SunTween");
@@ -107,6 +110,8 @@ public class EarthWallpaper : Spatial
 		_sunMesh.MaterialOverride = _coreMaterial;
 		_eclipseMaterial = (ShaderMaterial)_eclipseRing.MaterialOverride.Duplicate();
 		_eclipseRing.MaterialOverride = _eclipseMaterial;
+		_eclipseCoronaMaterial = (ShaderMaterial)_eclipseCorona.MaterialOverride.Duplicate();
+		_eclipseCorona.MaterialOverride = _eclipseCoronaMaterial;
 		_flareMaterial = (ShaderMaterial)_sunFlare.MaterialOverride.Duplicate();
 		_sunFlare.MaterialOverride = _flareMaterial;
 		MeshInstance earthMesh = GetNode<MeshInstance>("EarthRoot/Spin/EarthMesh");
@@ -407,6 +412,8 @@ public class EarthWallpaper : Spatial
 			-_camera.Near, inCamera.z);
 		float discVisibility = _sunDiscVisibility * edgeFade * cameraFade;
 		_sunMesh.Visible = discVisibility > 0.001f;
+		_sunCorona.Visible = discVisibility > 0.001f;
+		_sunFlare.Visible = discVisibility > 0.001f;
 		_sunMesh.GlobalTransform = new Transform(Basis.Identity.Scaled(Vector3.One * sunRadius), displayCenter);
 		_coreMaterial.SetShaderParam("visibility", discVisibility);
 		_sunCorona.GlobalTransform = new Transform(
@@ -418,18 +425,33 @@ public class EarthWallpaper : Spatial
 		float nearLimb = 1.0f - Mathf.SmoothStep(earthRadius + sunRadius * 3.0f,
 			earthRadius + _camera.Size * 0.22f, Mathf.Abs(lateralOffset));
 		float eclipse = Mathf.SmoothStep(0.0f, 0.2f, Mathf.Cos(visualSunAngle));
-		float ringVisibility = Mathf.SmoothStep(0.0f, 0.16f, _sunAppearance) * nearLimb * eclipse;
+		// Reveal the Earth corona with the visible Sun, not with the long reveal
+		// timer or Earth's scale transition. It vanishes as soon as we collapse.
+		float ringVisibility = _expanded
+			? Mathf.SmoothStep(0.0f, 0.35f, discVisibility) * nearLimb * eclipse
+			: 0.0f;
 		float contact = (Mathf.Abs(lateralOffset) - earthRadius) / Mathf.Max(0.1f, sunRadius * 2.0f);
+		float beadStrength = _expanded ? Mathf.Exp(-contact * contact) * discVisibility : 0.0f;
 		float streamerLength = Mathf.SmoothStep(0.0f, 1.0f,
 			Mathf.Clamp(Mathf.Abs(lateralOffset) / earthRadius, 0.0f, 1.0f));
+		Vector3 ringCenter = earthCenter + cameraBasis.Xform(Vector3.Forward * orbitRadius);
+		_eclipseRing.Visible = _expanded && (ringVisibility > 0.001f || beadStrength > 0.001f);
+		_eclipseCorona.Visible = _expanded && ringVisibility > 0.001f;
 		_eclipseRing.GlobalTransform = new Transform(
 			cameraBasis.Scaled(Vector3.One * earthRadius * 1.13f),
-			earthCenter + cameraBasis.Xform(Vector3.Forward * orbitRadius));
+			ringCenter);
 		_eclipseMaterial.SetShaderParam("strength", ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
-		_eclipseMaterial.SetShaderParam("bead_strength", Mathf.Exp(-contact * contact) * discVisibility);
+		_eclipseMaterial.SetShaderParam("bead_strength", beadStrength);
 		_eclipseMaterial.SetShaderParam("flare_direction", new Vector2(
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
 		_eclipseMaterial.SetShaderParam("streamer_length", streamerLength);
+		_eclipseCorona.GlobalTransform = new Transform(
+			cameraBasis.Scaled(Vector3.One * earthRadius * (1.22f + 0.14f * streamerLength)), ringCenter);
+		_eclipseCoronaMaterial.SetShaderParam("strength",
+			ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
+		_eclipseCoronaMaterial.SetShaderParam("flare_direction", new Vector2(
+			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
+		_eclipseCoronaMaterial.SetShaderParam("streamer_length", streamerLength);
 
 		// Keep the Sun's own flares visible throughout its on-screen pass. The
 		// existing discVisibility already eases them at the viewport/camera edge.

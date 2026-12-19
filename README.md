@@ -24,6 +24,7 @@ NASA Black Marble city lights appear as soft golden points on the night side and
 - `shaders/`: day/night Earth surface, small solar disc/glow, eclipse ring, and focused contact flare.
 - `assets/earth.png`: NASA Earth texture; see third-party notices.
 - `assets/earth_night.jpg`: NASA Black Marble city-light map, imported at mobile resolution.
+- `assets/eclipse_corona.svg`: locally authored, pre-rendered outer corona and prominence texture.
 - `assets/stars.svg`: locally authored lightweight star background.
 - `export_presets.cfg`: Android preview preset.
 - `docs/SETUP.md`: complete settings, signal guide, and Android instructions.
