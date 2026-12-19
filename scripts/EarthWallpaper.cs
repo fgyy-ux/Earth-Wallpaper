@@ -425,14 +425,18 @@ public class EarthWallpaper : Spatial
 		float nearLimb = 1.0f - Mathf.SmoothStep(earthRadius + sunRadius * 3.0f,
 			earthRadius + _camera.Size * 0.22f, Mathf.Abs(lateralOffset));
 		float eclipse = Mathf.SmoothStep(0.0f, 0.2f, Mathf.Cos(visualSunAngle));
-		float ringVisibility = Mathf.SmoothStep(0.0f, 0.16f, _sunAppearance) * nearLimb * eclipse;
+		// Reveal the Earth corona with the visible Sun, not with the long reveal
+		// timer or Earth's scale transition. It vanishes as soon as we collapse.
+		float ringVisibility = _expanded
+			? Mathf.SmoothStep(0.0f, 0.35f, discVisibility) * nearLimb * eclipse
+			: 0.0f;
 		float contact = (Mathf.Abs(lateralOffset) - earthRadius) / Mathf.Max(0.1f, sunRadius * 2.0f);
-		float beadStrength = Mathf.Exp(-contact * contact) * discVisibility;
+		float beadStrength = _expanded ? Mathf.Exp(-contact * contact) * discVisibility : 0.0f;
 		float streamerLength = Mathf.SmoothStep(0.0f, 1.0f,
 			Mathf.Clamp(Mathf.Abs(lateralOffset) / earthRadius, 0.0f, 1.0f));
 		Vector3 ringCenter = earthCenter + cameraBasis.Xform(Vector3.Forward * orbitRadius);
-		_eclipseRing.Visible = ringVisibility > 0.001f || beadStrength > 0.001f;
-		_eclipseCorona.Visible = ringVisibility > 0.001f;
+		_eclipseRing.Visible = _expanded && (ringVisibility > 0.001f || beadStrength > 0.001f);
+		_eclipseCorona.Visible = _expanded && ringVisibility > 0.001f;
 		_eclipseRing.GlobalTransform = new Transform(
 			cameraBasis.Scaled(Vector3.One * earthRadius * 1.13f),
 			ringCenter);
@@ -442,7 +446,7 @@ public class EarthWallpaper : Spatial
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
 		_eclipseMaterial.SetShaderParam("streamer_length", streamerLength);
 		_eclipseCorona.GlobalTransform = new Transform(
-			cameraBasis.Scaled(Vector3.One * earthRadius * 1.22f), ringCenter);
+			cameraBasis.Scaled(Vector3.One * earthRadius * (1.22f + 0.14f * streamerLength)), ringCenter);
 		_eclipseCoronaMaterial.SetShaderParam("strength",
 			ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
 		_eclipseCoronaMaterial.SetShaderParam("flare_direction", new Vector2(

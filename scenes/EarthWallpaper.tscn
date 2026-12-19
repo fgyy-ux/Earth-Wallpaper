@@ -57,10 +57,10 @@ shader_param/streamer_length = 0.0
 
 [sub_resource type="ShaderMaterial" id=12]
 shader = ExtResource( 10 )
-shader_param/corona_texture = ExtResource( 11 )
 shader_param/strength = 0.0
 shader_param/flare_direction = Vector2( 1, 0 )
 shader_param/streamer_length = 0.0
+shader_param/corona_texture = ExtResource( 11 )
 
 [sub_resource type="Environment" id=5]
 background_mode = 4
