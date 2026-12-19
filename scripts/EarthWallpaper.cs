@@ -37,11 +37,13 @@ public class EarthWallpaper : Spatial
 	private MeshInstance _sunMesh;
 	private MeshInstance _sunCorona;
 	private MeshInstance _eclipseRing;
+	private MeshInstance _eclipseCorona;
 	private MeshInstance _sunFlare;
 	private DirectionalLight _sunLight;
 	private ShaderMaterial _coreMaterial;
 	private ShaderMaterial _coronaMaterial;
 	private ShaderMaterial _eclipseMaterial;
+	private ShaderMaterial _eclipseCoronaMaterial;
 	private ShaderMaterial _flareMaterial;
 	private ShaderMaterial _earthMaterial;
 	private Tween _sunTween;
@@ -97,6 +99,7 @@ public class EarthWallpaper : Spatial
 		_sunMesh = GetNode<MeshInstance>("Sun/Core");
 		_sunCorona = GetNode<MeshInstance>("Sun/Corona");
 		_eclipseRing = GetNode<MeshInstance>("EclipseRing");
+		_eclipseCorona = GetNode<MeshInstance>("EclipseCorona");
 		_sunFlare = GetNode<MeshInstance>("Sun/Flare");
 		_sunLight = GetNode<DirectionalLight>("Sun/SunLight");
 		_sunTween = GetNode<Tween>("SunTween");
@@ -107,6 +110,8 @@ public class EarthWallpaper : Spatial
 		_sunMesh.MaterialOverride = _coreMaterial;
 		_eclipseMaterial = (ShaderMaterial)_eclipseRing.MaterialOverride.Duplicate();
 		_eclipseRing.MaterialOverride = _eclipseMaterial;
+		_eclipseCoronaMaterial = (ShaderMaterial)_eclipseCorona.MaterialOverride.Duplicate();
+		_eclipseCorona.MaterialOverride = _eclipseCoronaMaterial;
 		_flareMaterial = (ShaderMaterial)_sunFlare.MaterialOverride.Duplicate();
 		_sunFlare.MaterialOverride = _flareMaterial;
 		MeshInstance earthMesh = GetNode<MeshInstance>("EarthRoot/Spin/EarthMesh");
@@ -407,6 +412,8 @@ public class EarthWallpaper : Spatial
 			-_camera.Near, inCamera.z);
 		float discVisibility = _sunDiscVisibility * edgeFade * cameraFade;
 		_sunMesh.Visible = discVisibility > 0.001f;
+		_sunCorona.Visible = discVisibility > 0.001f;
+		_sunFlare.Visible = discVisibility > 0.001f;
 		_sunMesh.GlobalTransform = new Transform(Basis.Identity.Scaled(Vector3.One * sunRadius), displayCenter);
 		_coreMaterial.SetShaderParam("visibility", discVisibility);
 		_sunCorona.GlobalTransform = new Transform(
@@ -420,16 +427,27 @@ public class EarthWallpaper : Spatial
 		float eclipse = Mathf.SmoothStep(0.0f, 0.2f, Mathf.Cos(visualSunAngle));
 		float ringVisibility = Mathf.SmoothStep(0.0f, 0.16f, _sunAppearance) * nearLimb * eclipse;
 		float contact = (Mathf.Abs(lateralOffset) - earthRadius) / Mathf.Max(0.1f, sunRadius * 2.0f);
+		float beadStrength = Mathf.Exp(-contact * contact) * discVisibility;
 		float streamerLength = Mathf.SmoothStep(0.0f, 1.0f,
 			Mathf.Clamp(Mathf.Abs(lateralOffset) / earthRadius, 0.0f, 1.0f));
+		Vector3 ringCenter = earthCenter + cameraBasis.Xform(Vector3.Forward * orbitRadius);
+		_eclipseRing.Visible = ringVisibility > 0.001f || beadStrength > 0.001f;
+		_eclipseCorona.Visible = ringVisibility > 0.001f;
 		_eclipseRing.GlobalTransform = new Transform(
 			cameraBasis.Scaled(Vector3.One * earthRadius * 1.13f),
-			earthCenter + cameraBasis.Xform(Vector3.Forward * orbitRadius));
+			ringCenter);
 		_eclipseMaterial.SetShaderParam("strength", ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
-		_eclipseMaterial.SetShaderParam("bead_strength", Mathf.Exp(-contact * contact) * discVisibility);
+		_eclipseMaterial.SetShaderParam("bead_strength", beadStrength);
 		_eclipseMaterial.SetShaderParam("flare_direction", new Vector2(
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
 		_eclipseMaterial.SetShaderParam("streamer_length", streamerLength);
+		_eclipseCorona.GlobalTransform = new Transform(
+			cameraBasis.Scaled(Vector3.One * earthRadius * 1.22f), ringCenter);
+		_eclipseCoronaMaterial.SetShaderParam("strength",
+			ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
+		_eclipseCoronaMaterial.SetShaderParam("flare_direction", new Vector2(
+			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
+		_eclipseCoronaMaterial.SetShaderParam("streamer_length", streamerLength);
 
 		// Persistent rays use discVisibility; the anamorphic contact streak is
 		// added only at the limb. Neither effect changes sunlight or city lights.

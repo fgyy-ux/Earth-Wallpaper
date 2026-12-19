@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="corona" cx="256" cy="256" r="256" gradientUnits="userSpaceOnUse">
+      <stop offset="76%" stop-color="#ffb15a" stop-opacity="0"/>
+      <stop offset="81%" stop-color="#ff9a45" stop-opacity="0.035"/>
+      <stop offset="84%" stop-color="#ffc875" stop-opacity="0.11"/>
+      <stop offset="87%" stop-color="#fff0c4" stop-opacity="0.24"/>
+      <stop offset="90%" stop-color="#ffbd68" stop-opacity="0.16"/>
+      <stop offset="95%" stop-color="#ff813c" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#ff7133" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="prominence" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4d7" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#ffd18a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ff8742" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="256" fill="url(#corona)"/>
+  <g fill="none" stroke-linecap="round" transform="translate(256 256)">
+    <circle r="216" stroke="#ffad55" stroke-width="22" opacity="0.12"/>
+    <circle r="216" stroke="#fff0c7" stroke-width="5" opacity="0.42"/>
+    <circle r="222" stroke="#ffc575" stroke-width="8" opacity="0.19"/>
+    <g stroke="url(#prominence)" stroke-width="2.5" opacity="0.62">
+      <path d="M0 -213 C4 -224 -3 -237 1 -250"/>
+      <path d="M0 -213 C-5 -223 3 -233 -2 -243" transform="rotate(13)"/>
+      <path d="M0 -213 C3 -225 0 -239 5 -250" transform="rotate(27)"/>
+      <path d="M0 -213 C-4 -222 4 -232 0 -244" transform="rotate(42)"/>
+      <path d="M0 -213 C3 -226 -2 -238 2 -248" transform="rotate(57)"/>
+      <path d="M0 -213 C-2 -222 5 -237 1 -250" transform="rotate(71)"/>
+      <path d="M0 -213 C4 -224 -3 -233 3 -243" transform="rotate(86)"/>
+      <path d="M0 -213 C-5 -226 2 -238 -1 -251" transform="rotate(101)"/>
+      <path d="M0 -213 C2 -224 -1 -234 4 -247" transform="rotate(116)"/>
+      <path d="M0 -213 C-3 -222 4 -239 0 -250" transform="rotate(131)"/>
+      <path d="M0 -213 C4 -223 -2 -235 2 -245" transform="rotate(146)"/>
+      <path d="M0 -213 C-4 -225 3 -238 -2 -251" transform="rotate(161)"/>
+      <path d="M0 -213 C2 -222 -3 -234 2 -246" transform="rotate(176)"/>
+      <path d="M0 -213 C-4 -225 4 -237 0 -250" transform="rotate(191)"/>
+      <path d="M0 -213 C3 -223 -2 -239 3 -251" transform="rotate(206)"/>
+      <path d="M0 -213 C-5 -224 1 -235 -2 -246" transform="rotate(221)"/>
+      <path d="M0 -213 C4 -226 -2 -238 2 -250" transform="rotate(236)"/>
+      <path d="M0 -213 C-3 -223 5 -234 0 -245" transform="rotate(251)"/>
+      <path d="M0 -213 C2 -226 -4 -239 1 -251" transform="rotate(266)"/>
+      <path d="M0 -213 C-4 -222 2 -236 -2 -248" transform="rotate(281)"/>
+      <path d="M0 -213 C3 -224 -2 -236 4 -250" transform="rotate(296)"/>
+      <path d="M0 -213 C-3 -226 4 -239 0 -251" transform="rotate(311)"/>
+      <path d="M0 -213 C4 -222 -1 -235 2 -247" transform="rotate(326)"/>
+      <path d="M0 -213 C-4 -225 3 -237 -1 -249" transform="rotate(341)"/>
+    </g>
+    <g stroke="#fff1cc" stroke-width="1.2" opacity="0.34">
+      <path d="M0 -216 C2 -228 0 -240 1 -254" transform="rotate(6)"/>
+      <path d="M0 -216 C-2 -228 2 -241 0 -253" transform="rotate(34)"/>
+      <path d="M0 -216 C3 -230 -1 -242 2 -255" transform="rotate(64)"/>
+      <path d="M0 -216 C-2 -228 1 -240 -1 -253" transform="rotate(94)"/>
+      <path d="M0 -216 C2 -230 -2 -244 1 -255" transform="rotate(124)"/>
+      <path d="M0 -216 C-3 -228 1 -241 0 -254" transform="rotate(154)"/>
+      <path d="M0 -216 C2 -230 -1 -243 2 -255" transform="rotate(184)"/>
+      <path d="M0 -216 C-2 -228 3 -242 -1 -254" transform="rotate(214)"/>
+      <path d="M0 -216 C3 -229 -2 -242 1 -255" transform="rotate(244)"/>
+      <path d="M0 -216 C-2 -230 1 -242 0 -254" transform="rotate(274)"/>
+      <path d="M0 -216 C2 -228 -3 -243 1 -255" transform="rotate(304)"/>
+      <path d="M0 -216 C-3 -230 2 -242 0 -254" transform="rotate(334)"/>
+    </g>
+  </g>
+</svg>

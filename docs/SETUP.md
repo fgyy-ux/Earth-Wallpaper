@@ -22,6 +22,7 @@ EarthWallpaper (Spatial) [scripts/EarthWallpaper.cs]
 │   └── SunLight (DirectionalLight)
 ├── SunTween
 ├── EclipseRing (MeshInstance)
+├── EclipseCorona (MeshInstance)
 └── WorldEnvironment
 ```
 
@@ -52,6 +53,8 @@ The Godot 3 Tween node calls `ApplyEarthTransition` through `InterpolateMethod`,
 ## Mobile visuals
 
 Earth's SphereMesh has radius 1, height 2, 64 radial segments, and 32 rings. The Sun uses 48 segments and 24 rings for its small display disc. The Earth mesh is roughly four thousand triangles; the corona and flare details are shader patterns on existing quads, so they add no mesh geometry. There is one dynamic DirectionalLight, no shadow maps, and no atmospheric/cloud meshes. Both day and night textures render at 1024 × 512 for mobile. The night source JPEG remains unmodified on disk; its import size limit is 1024 pixels, with filtering and mipmaps. Per-pixel shading is explicitly enabled on mobile so the terminator does not degrade into coarse vertex lighting.
+
+The eclipse corona is split into a pre-rendered 256 × 256 SVG corona layer and a lightweight shader rim. Both quads are hidden outside the eclipse reveal. The outer layer samples the small texture once and stretches it toward the emerging Sun; the rim uses distance and smoothstep bands instead of animated per-pixel trigonometry.
 
 ## Sun reveal, orbit, and lighting
 
