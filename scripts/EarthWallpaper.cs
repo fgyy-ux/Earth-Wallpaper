@@ -435,12 +435,11 @@ public class EarthWallpaper : Spatial
 		float streamerLength = Mathf.SmoothStep(0.0f, 1.0f,
 			Mathf.Clamp(Mathf.Abs(lateralOffset) / earthRadius, 0.0f, 1.0f));
 		Vector3 ringCenter = earthCenter + cameraBasis.Xform(Vector3.Forward * orbitRadius);
-		_eclipseRing.Visible = _expanded && (ringVisibility > 0.001f || beadStrength > 0.001f);
+		_eclipseRing.Visible = _expanded && beadStrength > 0.001f;
 		_eclipseCorona.Visible = _expanded && ringVisibility > 0.001f;
 		_eclipseRing.GlobalTransform = new Transform(
 			cameraBasis.Scaled(Vector3.One * earthRadius * 1.13f),
 			ringCenter);
-		_eclipseMaterial.SetShaderParam("strength", ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
 		_eclipseMaterial.SetShaderParam("bead_strength", beadStrength);
 		_eclipseMaterial.SetShaderParam("flare_direction", new Vector2(
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
