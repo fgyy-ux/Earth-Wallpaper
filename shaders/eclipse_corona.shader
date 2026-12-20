@@ -10,7 +10,7 @@ uniform float streamer_length : hint_range(0.0, 1.0) = 0.0;
 void fragment() {
     vec2 p = vec2(UV.x * 2.0 - 1.0, 1.0 - UV.y * 2.0);
     float radius = length(p);
-    if (radius < 0.77 || radius > 1.08) {
+    if (radius < 0.53 || radius > 1.08) {
         discard;
     }
 

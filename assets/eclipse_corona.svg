@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="-100 -100 712 712">
   <defs>
     <radialGradient id="corona" cx="256" cy="256" r="256" gradientUnits="userSpaceOnUse">
       <stop offset="76%" stop-color="#ffb15a" stop-opacity="0"/>

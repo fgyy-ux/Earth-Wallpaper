@@ -446,7 +446,7 @@ public class EarthWallpaper : Spatial
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
 		_eclipseMaterial.SetShaderParam("streamer_length", streamerLength);
 		_eclipseCorona.GlobalTransform = new Transform(
-			cameraBasis.Scaled(Vector3.One * earthRadius * (1.22f + 0.14f * streamerLength)), ringCenter);
+			cameraBasis.Scaled(Vector3.One * earthRadius * (1.70f + 0.20f * streamerLength)), ringCenter);
 		_eclipseCoronaMaterial.SetShaderParam("strength",
 			ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
 		_eclipseCoronaMaterial.SetShaderParam("flare_direction", new Vector2(
