@@ -56,12 +56,13 @@ shader = ExtResource( 7 )
 shader_param/bead_strength = 0.0
 shader_param/flare_direction = Vector2( 1, 0 )
 shader_param/streamer_length = 0.0
+shader_param/limb_radius = 0.888
 
 [sub_resource type="ShaderMaterial" id=12]
 shader = ExtResource( 10 )
 shader_param/strength = 0.0
 shader_param/flare_direction = Vector2( 1, 0 )
-shader_param/streamer_length = 0.0
+shader_param/limb_radius = 0.888
 
 [sub_resource type="Environment" id=5]
 background_mode = 4
@@ -100,6 +101,7 @@ transform = Transform( 0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -1.35, 1.15, 0 )
 transform = Transform( -0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, -0.819152, 0, 0, 0 )
 
 [node name="EarthMesh" type="MeshInstance" parent="EarthRoot/Spin"]
+material_override = SubResource( 1 )
 cast_shadow = 0
 mesh = SubResource( 2 )
 

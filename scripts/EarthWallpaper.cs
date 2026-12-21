@@ -116,6 +116,8 @@ public class EarthWallpaper : Spatial
 		_sunFlare.MaterialOverride = _flareMaterial;
 		MeshInstance earthMesh = GetNode<MeshInstance>("EarthRoot/Spin/EarthMesh");
 		_earthMaterial = (ShaderMaterial)(earthMesh.MaterialOverride ?? earthMesh.Mesh.SurfaceGetMaterial(0)).Duplicate();
+		_earthMaterial.SetShaderParam("earth_texture", GD.Load<Texture>("res://assets/earth.png"));
+		_earthMaterial.SetShaderParam("night_texture", GD.Load<Texture>("res://assets/earth_night.jpg"));
 		earthMesh.MaterialOverride = _earthMaterial;
 		_camera.MakeCurrent();
 		// Only configure clipping here; neither orbit nor approach moves Camera.
@@ -438,19 +440,20 @@ public class EarthWallpaper : Spatial
 		_eclipseRing.Visible = _expanded && beadStrength > 0.001f;
 		_eclipseCorona.Visible = _expanded && ringVisibility > 0.001f;
 		_eclipseRing.GlobalTransform = new Transform(
-			cameraBasis.Scaled(Vector3.One * earthRadius * 1.13f),
+			cameraBasis.Scaled(Vector3.One * earthRadius * 1.16f),
 			ringCenter);
 		_eclipseMaterial.SetShaderParam("bead_strength", beadStrength);
 		_eclipseMaterial.SetShaderParam("flare_direction", new Vector2(
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
 		_eclipseMaterial.SetShaderParam("streamer_length", streamerLength);
+		_eclipseMaterial.SetShaderParam("limb_radius", 0.888f);
 		_eclipseCorona.GlobalTransform = new Transform(
-			cameraBasis.Scaled(Vector3.One * earthRadius * (1.70f + 0.20f * streamerLength)), ringCenter);
+			cameraBasis.Scaled(Vector3.One * earthRadius * 1.16f), ringCenter);
 		_eclipseCoronaMaterial.SetShaderParam("strength",
 			ringVisibility * Mathf.Clamp(EclipseHaloStrength, 0.0f, 1.0f));
 		_eclipseCoronaMaterial.SetShaderParam("flare_direction", new Vector2(
 			Mathf.Cos(tilt), Mathf.Sin(tilt)) * (lateralOffset < 0.0f ? -1.0f : 1.0f));
-		_eclipseCoronaMaterial.SetShaderParam("streamer_length", streamerLength);
+		_eclipseCoronaMaterial.SetShaderParam("limb_radius", 0.888f);
 
 		// Keep the Sun's own flares visible throughout its on-screen pass. The
 		// existing discVisibility already eases them at the viewport/camera edge.

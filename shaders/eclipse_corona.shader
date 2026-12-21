@@ -4,16 +4,13 @@ render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 
 uniform float strength : hint_range(0.0, 1.0) = 0.0;
 uniform vec2 flare_direction = vec2(1.0, 0.0);
-uniform float streamer_length : hint_range(0.0, 1.0) = 0.0;
+uniform float limb_radius : hint_range(0.7, 0.95) = 0.888;
 
 void fragment() {
     vec2 p = vec2(UV.x * 2.0 - 1.0, 1.0 - UV.y * 2.0);
     float radius = length(p);
     vec2 radial = p / max(radius, 0.001);
 
-    // The quad grows slightly during emergence. Keep the atmospheric shell
-    // aligned to Earth's limb as its transform grows.
-    float limb_radius = 1.0 / (1.22 + 0.14 * streamer_length);
     float dist_to_limb = radius - limb_radius;
     float limb_line = exp(-pow(dist_to_limb / 0.012, 2.0));
     float scattering = pow(max(1.0 - abs(dist_to_limb) * 26.0, 0.0), 4.0);
